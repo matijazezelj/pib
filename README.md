@@ -158,6 +158,21 @@ make clean            # stop and delete all volumes (destroys CA and data)
 
 ---
 
+## Backup and restore
+
+```bash
+make backup                                # writes backups/pib-<time>
+make restore BACKUP=backups/pib-<time>
+```
+
+It holds the CA with its keys and `ca/password.txt`, the metrics, Grafana and `.env`. PIB stops for the copy, usually for a few seconds, so that the data is consistent.
+
+- The backup contains **the CA's private keys and their password: whoever has it can issue certificates that you trust**. Only your user can read it. Encrypt it before you copy it to another machine.
+- A damaged backup is refused before anything changes.
+- After a complete loss, clone the repository and run `make restore`. It puts `.env` back and starts PIB.
+- An existing `.env` is never overwritten. If yours differs, the restore stops and tells you what to do.
+- `make test-backup` loses and restores a throwaway copy. It needs a machine where PIB isn't running.
+
 ## In-a-box ecosystem
 
 | Tool | What it does |
