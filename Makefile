@@ -1,4 +1,4 @@
-.PHONY: up down restart logs build scan-now clean ca-password ca-fingerprint
+.PHONY: up down restart logs build scan-now clean ca-password ca-fingerprint backup restore test-backup
 
 up: ca-password
 	docker compose up -d
@@ -32,6 +32,17 @@ ca-password:
 
 ca-fingerprint:
 	@docker exec pib-ca step certificate fingerprint /home/step/certs/root_ca.crt
+
+# Stops the containers for the copy. The backup holds secrets, see README.md.
+backup:
+	@scripts/backup.sh backup
+
+restore:
+	@scripts/backup.sh restore "$(BACKUP)"
+
+# Loses and restores a throwaway copy
+test-backup:
+	@scripts/test-backup.sh
 
 clean:
 	docker compose down -v

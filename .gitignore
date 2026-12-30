@@ -4,3 +4,5 @@ ca/password.txt
 __pycache__/
 .DS_Store
 *.log
+backups/
+.test-backup-*/
